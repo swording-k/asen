@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { AfeeEpisode, CreditInfo, ExternalLinkItem } from '../types/archive';
+import type { SiteVisitStats } from '../utils/analytics';
 import { NetEaseLink } from './NetEaseLink';
 
 interface AfeeSourceSectionProps {
@@ -8,6 +9,7 @@ interface AfeeSourceSectionProps {
   afeeSeries: AfeeEpisode[];
   externalLinks: ExternalLinkItem[];
   onJumpToYear: (year: number) => void;
+  visitStats?: SiteVisitStats | null;
 }
 
 export const AfeeSourceSection: React.FC<AfeeSourceSectionProps> = ({
@@ -15,6 +17,7 @@ export const AfeeSourceSection: React.FC<AfeeSourceSectionProps> = ({
   afeeSeries,
   externalLinks,
   onJumpToYear,
+  visitStats,
 }) => {
   const musicLinks = externalLinks.filter((l) => l.group === 'music');
   const interviewLinks = externalLinks.filter((l) => l.group === 'interview');
@@ -176,8 +179,15 @@ export const AfeeSourceSection: React.FC<AfeeSourceSectionProps> = ({
         </div>
 
         <footer className="mt-16 border-t border-white/[0.08] pt-6 text-xs font-light leading-relaxed text-[#5f5e59]">
-          <div className="font-mono-index text-[11px] text-[#9b9a94]">
-            {credit.seriesName} · {credit.volumeLabel} · Updated {credit.lastUpdated}
+          <div className="flex flex-wrap items-center justify-between gap-2 font-mono-index text-[11px] text-[#9b9a94]">
+            <span>
+              {credit.seriesName} · {credit.volumeLabel} · Updated {credit.lastUpdated}
+            </span>
+            {visitStats && visitStats.pv > 0 && (
+              <span className="text-[#5f5e59]">
+                累计访问 {visitStats.pv.toLocaleString()} PV · {visitStats.uv.toLocaleString()} UV · 今日 {visitStats.todayDau.toLocaleString()} DAU
+              </span>
+            )}
           </div>
           <p className="mt-2 max-w-2xl">{credit.disclaimer}</p>
         </footer>

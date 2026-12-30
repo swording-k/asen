@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ASEN_ARCHIVE } from './data/asen';
+import { recordAsenVisit, type SiteVisitStats } from './utils/analytics';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { VinylDiscographySection } from './components/VinylDiscographySection';
@@ -12,6 +13,13 @@ export default function App() {
   const [selectedAlbumId, setSelectedAlbumId] = useState<string>('rel-afterrain');
   const [activeYear, setActiveYear] = useState<number>(1996);
   const [activeSection, setActiveSection] = useState<string>('hero');
+  const [visitStats, setVisitStats] = useState<SiteVisitStats | null>(null);
+
+  useEffect(() => {
+    void recordAsenVisit().then((s) => {
+      if (s) setVisitStats(s);
+    });
+  }, []);
 
   const albumsById = useMemo(
     () => new Map(ASEN_ARCHIVE.discography.map((a) => [a.id, a])),
@@ -117,6 +125,7 @@ export default function App() {
           afeeSeries={ASEN_ARCHIVE.afeeSeries}
           externalLinks={ASEN_ARCHIVE.externalLinks}
           onJumpToYear={handleJumpToYear}
+          visitStats={visitStats}
         />
       </main>
     </div>
