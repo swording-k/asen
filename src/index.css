@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #07090d;
+    --bg-surface: #0d1118;
+    --bg-elevated: #131924;
+    --text-primary: #edf1f5;
+    --text-secondary: #9aa7b8;
+    --text-muted: #647285;
+    --accent-amber: #d4a367;
+    --accent-rain: #6ca9bf;
+    --accent-silver: #c9d4e3;
+    --border-hairline: rgba(237, 241, 245, 0.08);
+    --border-strong: rgba(237, 241, 245, 0.16);
+    --font-display: 'Syne', 'Noto Serif SC', system-ui, sans-serif;
+    --font-editorial: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+    --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Editorial grain & mountain-rain atmosphere */
+.asen-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.asen-rain-glow {
+  background:
+    radial-gradient(58% 48% at 82% 8%, rgba(108, 169, 191, 0.16) 0%, rgba(108, 169, 191, 0.03) 48%, transparent 74%),
+    radial-gradient(48% 42% at 14% 26%, rgba(212, 163, 103, 0.13) 0%, rgba(212, 163, 103, 0.02) 52%, transparent 75%),
+    radial-gradient(60% 45% at 50% 92%, rgba(108, 169, 191, 0.09) 0%, transparent 70%);
+}
+
+/* Glass editorial surface */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(20, 26, 37, 0.78) 0%, rgba(11, 15, 22, 0.88) 100%);
+  border: 1px solid rgba(237, 241, 245, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-hover {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), border-color 320ms ease, box-shadow 320ms ease;
+}
+
+.glass-panel-hover:hover {
+  transform: translateY(-3px);
+  border-color: rgba(212, 163, 103, 0.34);
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(212, 163, 103, 0.18);
+}
+
+/* Vinyl spin animation */
+@keyframes vinyl-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-slow {
+  animation: vinyl-spin 18s linear infinite;
+}
+
+/* Subtle horizontal mirror shimmer for ASEN / NESA */
+.mirror-word {
+  display: inline-block;
+  transform: scaleX(-1);
+  opacity: 0.42;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #07090d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(237, 241, 245, 0.16);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 103, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vinyl-slow {
+    animation: none;
+  }
+}

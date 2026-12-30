@@ -1,44 +1,35 @@
-# Asen 艾志恒生平档案网站
+# 《人物开荒》互动人物志 Vol. 01 — Asen 艾志恒
 
-> **从咸丰小镇到雨后醒来** —— 艾志恒 Asen（1996-08-03 生于湖北恩施咸丰，DIGI GHETTO 成员）非商用粉丝编年档案静态站点。
+> **从咸丰小镇到雨后醒来** —— 艾志恒 Asen（1996-08-03 生于湖北恩施咸丰高乐山镇，DIGI GHETTO 核心成员）非商用互动人物档案。
+>
+> **内容来源与特别致敬**：人物编年脉络与作品目录源自抖音 / B 站博主 **「阿菲是Afee」**《人物开荒》系列（[抖音图文原帖](https://v.douyin.com/FmQHwDioipg/)，原稿主笔 `@此方`，副笔 `@坨了的牛肉面` `@Suxiaoyuovo` `@Daisy.`）。
 
-## 项目特性
+## 核心亮点
 
-- **单文件零构建架构**：全部结构、样式与交互脚本内嵌于根目录 [`index.html`](./index.html)，无需打包工具或后端服务，可直接部署至 GitHub Pages。
-- **零外部图片与 CDN 依赖**：不使用任何外部图片链接、字体 CDN 或第三方前端框架；全站雨后山城暗调视觉氛围及 9 张概念唱片封面均通过纯 CSS 渐变、几何排版与轻量内联 SVG 完成。
-- **完整响应式与无障碍支持**：
-  - 适配 `375px` 移动端至 `1440px+` 桌面端（移动端采用左置竖轴与顶部横向粘性年代条，桌面宽屏采用非对称双栏与右侧粘性年代标尺）。
-  - 支持原生 `<dialog>` 键盘交互（`Esc` 关闭与焦点恢复）以及 `prefers-reduced-motion` 减动效模式。
+- **数据驱动架构（面向《人物开荒》全系列可扩展）**：人物生平、唱片、影像、个人符号与来源全部抽象为 `ArtistArchive` 结构（[src/types/archive.ts](./src/types/archive.ts) / [src/data/asen.ts](./src/data/asen.ts)），未来可扩展至更多说唱歌手合集。
+- **3D 立体黑胶唱片书架**：接入 **LeiBox** 实时组件库 `deadwax-vinyl-shelf`（参考 Filatov Design Deadwax），收录 9 张核心专辑与 Mixtape，支持真实高清专辑封面、3D 抽片与黑胶滑出、书架/堆叠切换，并与下方曲目详情及时间线双向联动。
+- **A 森个人视觉符号体系**：内置 5 枚定制矢量符号（咸丰坐标 `29°40'N · 109°09'E`、破茧蝴蝶 `Butterflies`、地基街头 `DIGI GHETTO`、镜像自省 `ASEN ⇄ NESA`、雨后天光 `Wake After Rain`）。
+- **1996–2026 完整生平与全部核实直达链接**：
+  - **阿菲是Afee《人物开荒》六集全直达**（第一集至第六集均为 B 站真实 BV 直达链接）
+  - **北京大学演讲完整版（28:44）**（《Celebrate》“以前辍学现在我在北大演讲”出处）
+  - **《NESA》官方 26 分钟纪录片**、官方 MV（《根》《看不到你》《Celebrate》《黑色星期五》《23》）及早期/小众宝藏作品（《Butterflies》《Ohh Ayy Ohh》《主角》《给奶奶的信》等）。
 
-## 网站板块
+## 本地开发与构建
 
-1. **顶部 Hero 序幕**：人物核心档案（1996-08-03 生于湖北恩施咸丰、DIGI GHETTO 成员、艺名源于 Asian Energy 的公开资料说法、小镇叙事核心）。
-2. **生平时间线（1996–2026）**：梳理 1996、2016、2018–2026 共 11 个核实年份节点，划分四大情绪篇章（山雾启程、小镇立传、镜像与出走、雨后醒来），支持按「全部 / 专辑与作品 / 人物与厂牌 / 舞台与巡演」筛选及年代标尺快跳。
-3. **专辑年表（2018–2025）**：收录 9 张核心专辑、Mixtape 与合作企划（突出呈现「小镇三部曲」与《NESA》《在雨后醒来》），支持分类筛选、弹窗详情与时间线双向联动。
-4. **阿菲是Afee · 人物开荒六集**：索引 B 站《人物开荒》系列六集时间跨度（第四集提供直达视频链接，其余五集提供 B 站搜索链接），支持一键定位站内同期年份节点。
-5. **采访与链接**：汇总音乐流媒体主页与媒体深度专访外链。
+本项目使用 **React 19 + TypeScript + Vite 6 + Tailwind CSS v4 + GSAP**，推荐使用 [Bun](https://bun.sh)：
 
-## GitHub Pages 部署方式
+```bash
+bun install
+bun run dev      # 本地预览 http://127.0.0.1:5173
+bun run build    # 类型检查并构建 dist/
+```
 
-1. 将本仓库推送至 GitHub。
-2. 打开仓库 **Settings → Pages**。
-3. 在 **Build and deployment** 中选择 **Deploy from a branch**，分支选择 `main`（或对应默认分支），目录选择 `/ (root)` 并保存。
-4. 等待数秒后即可通过 GitHub Pages 分配的 URL 访问 [`index.html`](./index.html)。
+## GitHub Pages 自动部署
 
-## 核实资料来源与外部链接
-
-- **B站视频专栏《人物开荒》（阿菲是Afee）**：
-  - 第四集（2022）：[BV1xmjD6cEQ7](https://www.bilibili.com/video/BV1xmjD6cEQ7/)
-  - 第一至三集、第五至六集：[B站搜索「人物开荒艾志恒Asen阿菲是Afee」](https://search.bilibili.com/all?keyword=人物开荒艾志恒Asen阿菲是Afee)
-- **流媒体音乐主页**：
-  - [QQ音乐艺人页](https://y.qq.com/n/ryqq_v2/singer/003x7xt63WSsSB)
-  - [Apple Music 艺人主页](https://music.apple.com/gb/artist/asen/1636240804)
-- **媒体专访与报道**：
-  - [果酱音乐专访](https://www.jammyfm.com/p/236613.html)
-  - [界面新闻报道](https://www.jiemian.com/article/11340492.html)
+仓库已内置 [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)，推送至 `main` 分支后由 GitHub Actions 自动构建并部署至 GitHub Pages。
 
 ## 声明
 
-- 本站点为**粉丝非商用站**，仅用于音乐作品脉络与公开成长历程梳理。
-- 资料来源：阿菲是Afee人物开荒系列及公开报道。
-- 图片/文字版权归原作者，如有侵权联系删除。
+- 本站点为**非商用说唱文化粉丝互动档案**。
+- 资料整理来源：抖音 / B 站博主「阿菲是Afee」《人物开荒》系列及公开媒体报道。
+- 音乐作品、专辑封面、演讲与影像版权均归艾志恒 Asen 及原权利人所有，如有侵权请联系删除。
