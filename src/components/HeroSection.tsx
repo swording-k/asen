@@ -42,11 +42,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           <p className="mt-5 max-w-2xl text-[15px] font-light leading-[1.9] text-[#9b9a94] sm:text-base">
-            从湖北咸丰高乐山镇出发，历经十年写成中文说唱最具弧光的“小镇叙事”。本站系统归档他的
-            <span className="text-[#f0efe9]"> 9 张核心唱片</span>、
-            <span className="text-[#f0efe9]">10 首出圈 Feat 与标志性歌词</span>、
-            <span className="text-[#f0efe9]">30 条核实演讲/电台/纪录片/MV 与抽象名场面</span>，以及
-            <span className="text-[#f0efe9]">阿菲是Afee《人物开荒》全六集直达索引</span>。
+            从湖北咸丰高乐山镇出发，历经十年写成中文说唱最具弧光的“小镇叙事”。本站对照阿菲是Afee 54 页《人物开荒》原稿，系统归档
+            <span className="text-[#f0efe9]"> {archive.discography.length} 张核心唱片</span>、
+            <span className="text-[#f0efe9]">{archive.featTracks.length} 首出圈 Feat 与标志性歌词</span>、
+            <span className="text-[#f0efe9]">{archive.videos.length} 条核实演讲/电台/专访/纪录片/Beef 与名场面</span>，以及
+            <span className="text-[#f0efe9]">《人物开荒》全六集直达索引</span>。
           </p>
         </div>
 
