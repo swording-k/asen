@@ -2,6 +2,12 @@ export type EraId = 'origins' | 'small-town' | 'mirror-beyond' | 'after-rain';
 
 export type EventCategory = 'bio' | 'collective' | 'album' | 'release' | 'stage' | 'media';
 
+export interface RelatedLink {
+  label: string;
+  url: string;
+  platform: '网易云音乐' | 'B站' | '抖音' | '媒体报道' | 'QQ音乐';
+}
+
 export interface CreditInfo {
   seriesName: string;
   volumeLabel: string;
@@ -10,6 +16,7 @@ export interface CreditInfo {
   bilibiliSpaceUrl: string;
   leadWriter: string;
   coWriters: string[];
+  lastUpdated: string;
   disclaimer: string;
 }
 
@@ -17,7 +24,6 @@ export interface ArtistProfile {
   stageName: string;
   mirrorName: string;
   chineseName: string;
-  heroTitle: string;
   heroSubtitle: string;
   tagline: string;
   birthDate: string;
@@ -25,22 +31,17 @@ export interface ArtistProfile {
   coordinates: string;
   collective: string;
   collectiveMembers: string[];
-  nameOrigin: string;
-  coreMotif: string;
-  signatureQuote: {
-    lyric: string;
-    track: string;
-    context: string;
-  };
+  neteaseArtistUrl: string;
+  qqMusicArtistUrl: string;
+  appleMusicArtistUrl: string;
+  bilibiliOfficialUrl: string;
 }
 
 export interface Era {
   id: EraId;
   code: string;
   title: string;
-  enTitle: string;
   yearRange: string;
-  accentHex: string;
   summary: string;
   firstYear: number;
 }
@@ -53,12 +54,9 @@ export interface TimelineEvent {
   dateLabel?: string;
   title: string;
   summary: string;
-  detail?: string;
   tags: string[];
-  sourceNote?: string;
   albumRefId?: string;
-  videoUrl?: string;
-  videoLabel?: string;
+  links?: RelatedLink[];
 }
 
 export interface TimelineYear {
@@ -81,6 +79,7 @@ export interface AlbumRelease {
   kind: 'studio_album' | 'mixtape' | 'collab';
   trilogyStep?: 1 | 2 | 3;
   coverUrl?: string;
+  coverSourceNote: string;
   fallbackPalette: {
     bg: string;
     accent: string;
@@ -88,15 +87,26 @@ export interface AlbumRelease {
     text: string;
   };
   spineColor: string;
-  vinylColor: string;
   coverBadge: string;
-  symbolTag: string;
   highlights: string[];
   tracks: string[];
   afeeEpId: string;
-  listenUrl?: string;
+  neteaseUrl: string;
+  qqMusicUrl?: string;
   videoUrl?: string;
   videoTitle?: string;
+}
+
+export interface FeatTrackItem {
+  id: string;
+  title: string;
+  collaborators: string;
+  year: number;
+  iconicLyric: string;
+  context: string;
+  neteaseUrl?: string;
+  bilibiliUrl?: string;
+  tag: string;
 }
 
 export interface AfeeEpisode {
@@ -109,16 +119,15 @@ export interface AfeeEpisode {
   focusNote: string;
   linkedYears: number[];
   url: string;
-  linkKind: 'direct' | 'search';
 }
 
 export interface VideoArchiveItem {
   id: string;
   title: string;
-  category: 'official_mv' | 'rare_gem' | 'speech_doc' | 'live_collab';
+  category: 'speech_interview' | 'documentary' | 'official_mv' | 'rare_live';
   year: number;
   duration?: string;
-  platform: 'Bilibili' | 'Douyin' | 'YouTube';
+  platform: 'Bilibili' | '网易云音乐' | '媒体文章';
   author: string;
   note: string;
   url: string;
@@ -132,7 +141,6 @@ export interface ExternalLinkItem {
   platform: string;
   url: string;
   description: string;
-  relatedYear?: number;
 }
 
 export interface PersonalSymbol {
@@ -152,6 +160,7 @@ export interface ArtistArchive {
   eras: Era[];
   timeline: TimelineYear[];
   discography: AlbumRelease[];
+  featTracks: FeatTrackItem[];
   afeeSeries: AfeeEpisode[];
   videos: VideoArchiveItem[];
   externalLinks: ExternalLinkItem[];

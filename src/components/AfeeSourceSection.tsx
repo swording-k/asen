@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, BookOpen, ExternalLink, Headphones, Layers, PlayCircle, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { AfeeEpisode, CreditInfo, ExternalLinkItem } from '../types/archive';
 
 interface AfeeSourceSectionProps {
@@ -19,105 +19,80 @@ export const AfeeSourceSection: React.FC<AfeeSourceSectionProps> = ({
   const interviewLinks = externalLinks.filter((l) => l.group === 'interview');
 
   return (
-    <section id="afee-source" className="relative py-20 sm:py-24">
+    <section id="afee-source" className="py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Flagship Credit Card for 阿菲是Afee */}
-        <div className="relative overflow-hidden rounded-3xl border border-[#d4a367]/35 bg-gradient-to-br from-[#d4a367]/14 via-[#101520]/95 to-[#080b10] p-7 sm:p-10">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#d4a367]/15 blur-3xl"
-          />
-
-          <div className="relative flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+        {/* Source Attribution Banner */}
+        <div className="border border-[#d6b27c]/40 bg-[#121417] p-6 sm:p-8">
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#d4a367]/45 bg-[#d4a367]/15 px-3.5 py-1 font-mono-tech text-[11px] font-semibold tracking-wider text-[#f7dfb8]">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>CONTENT ORIGIN · 内容来源与特别致敬</span>
+              <div className="font-mono-tech text-xs tracking-widest text-[#d6b27c] uppercase">
+                06 · CONTENT ORIGIN &amp; ATTRIBUTION
               </div>
-
-              <h2 className="mt-4 font-editorial text-3xl font-bold text-white sm:text-4xl">
-                致敬抖音 / B站博主「{credit.creatorName}」《人物开荒》
+              <h2 className="mt-2 text-2xl font-bold text-white sm:text-3xl">
+                内容源自抖音 / B站博主「{credit.creatorName}」《人物开荒》
               </h2>
-
-              <p className="mt-3 text-sm leading-relaxed text-[#c9d4e3] sm:text-base">
-                本站的人物编年骨架与作品目录，源自 <strong className="text-white">{credit.creatorName}</strong> 整理的
-                《人物开荒 · 艾志恒 Asen》抖音图文与 B 站六集超长深度视频。我们希望把原本散落在短视频与长视频里的珍贵中文说唱史料，做成可检索、可翻阅、可长期沉淀的互动人物志样板（Vol. 01）。
+              <p className="mt-3 text-sm leading-relaxed text-[#a1a6b0]">
+                本站人物编年脉络与作品目录整理源自 <strong className="text-white">{credit.creatorName}</strong> 的
+                《人物开荒 · 艾志恒 Asen》抖音图文与 B 站六集深度长视频。旨在将散落在视频平台中的珍贵中文说唱史料沉淀为长期可检索、可持续更新的人物编年网站（Vol. 01）。
               </p>
-
-              <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-[#9aa7b8]">
-                <span className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">
-                  原文稿主笔：<strong className="text-[#f4d7b0]">{credit.leadWriter}</strong>
-                </span>
-                <span className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1">
-                  副笔老师：<strong className="text-[#edf1f5]">{credit.coWriters.join(' · ')}</strong>
-                </span>
+              <div className="mt-3 flex flex-wrap gap-3 font-mono-tech text-xs text-[#a1a6b0]">
+                <span>原文稿主笔：<strong className="text-[#d6b27c]">{credit.leadWriter}</strong></span>
+                <span>·</span>
+                <span>副笔老师：<strong className="text-white">{credit.coWriters.join(' / ')}</strong></span>
               </div>
             </div>
 
-            <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col">
               <a
                 href={credit.douyinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#edf1f5] px-6 py-3 text-sm font-semibold text-[#07090d] transition hover:bg-[#f4d7b0]"
+                className="inline-flex items-center justify-center gap-1.5 bg-[#ededef] px-5 py-2.5 text-sm font-semibold text-[#0b0c0e] transition-colors hover:bg-[#d6b27c]"
               >
                 <span>打开阿菲抖音图文原帖</span>
-                <ExternalLink className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
                 href={credit.bilibiliSpaceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/18 bg-white/[0.05] px-6 py-3 text-sm font-medium text-[#edf1f5] transition hover:border-[#d4a367]/50 hover:bg-white/[0.1]"
+                className="inline-flex items-center justify-center gap-1.5 border border-white/15 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-[#d6b27c] hover:text-[#d6b27c]"
               >
-                <Layers className="h-4 w-4 text-[#d4a367]" />
-                <span>访问 B站《中文说唱开荒合集》</span>
+                <span>B站《中文说唱开荒合集》</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
         </div>
 
-        {/* 6 Verified Direct Bilibili Episodes */}
-        <div className="mt-12">
-          <div className="mb-6 flex items-end justify-between">
-            <div>
-              <p className="font-mono-tech text-xs tracking-[0.22em] text-[#d4a367] uppercase">
-                05 · ALL 6 EPISODES VERIFIED DIRECT LINKS
-              </p>
-              <h3 className="mt-1.5 font-editorial text-2xl font-bold text-white sm:text-3xl">
-                《人物开荒》艾志恒 Asen · 六集完整直达索引
-              </h3>
-            </div>
+        {/* All 6 Verified Direct Episodes */}
+        <div className="mt-10">
+          <div className="mb-5 flex items-baseline justify-between">
+            <h3 className="text-lg font-bold text-white">
+              《人物开荒》艾志恒 Asen · 六集 B 站直达索引
+            </h3>
+            <span className="font-mono-tech text-xs text-[#6e7480]">ALL 6 DIRECT LINKS</span>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {afeeSeries.map((ep) => (
-              <div
-                key={ep.id}
-                className="glass-panel glass-panel-hover flex flex-col justify-between rounded-2xl p-5"
-              >
+              <div key={ep.id} className="archive-card flex flex-col justify-between p-5">
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono-tech text-xs font-bold tracking-widest text-[#d4a367]">
+                  <div className="flex items-center justify-between font-mono-tech text-xs">
+                    <span className="font-semibold text-[#d6b27c]">
                       {ep.episodeNumber} · {ep.indexLabel}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono-tech text-[11px] text-[#6ca9bf]">
-                      {ep.period}
-                    </span>
+                    <span className="text-[#6e7480]">{ep.period}</span>
                   </div>
-
-                  <h4 className="mt-3 text-sm font-bold leading-snug text-[#edf1f5]">
-                    {ep.title}
-                  </h4>
-                  <p className="mt-2 text-xs leading-relaxed text-[#9aa7b8]">{ep.focusNote}</p>
+                  <h4 className="mt-2 text-sm font-bold leading-snug text-white">{ep.title}</h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#a1a6b0]">{ep.focusNote}</p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/8 pt-3.5">
+                <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-xs">
                   <button
                     type="button"
                     onClick={() => onJumpToYear(ep.linkedYears[0])}
-                    className="text-xs text-[#9aa7b8] transition hover:text-[#f4d7b0]"
+                    className="text-[#a1a6b0] transition-colors hover:text-white"
                   >
                     定位 {ep.linkedYears[0]} 年 →
                   </button>
@@ -125,10 +100,10 @@ export const AfeeSourceSection: React.FC<AfeeSourceSectionProps> = ({
                     href={ep.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#d4a367]/35 bg-[#d4a367]/12 px-3 py-1 text-xs font-medium text-[#f4d7b0] transition hover:bg-[#d4a367]/25 hover:text-white"
+                    className="inline-flex items-center gap-1 font-medium text-[#d6b27c] hover:underline"
                   >
-                    <PlayCircle className="h-3.5 w-3.5" />
-                    <span>B站直达</span>
+                    <span>B站观看</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
@@ -136,72 +111,70 @@ export const AfeeSourceSection: React.FC<AfeeSourceSectionProps> = ({
           </div>
         </div>
 
-        {/* Streaming & Media Interviews */}
-        <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <div className="glass-panel rounded-2xl p-6">
-            <div className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wider text-[#6ca9bf] uppercase font-mono-tech">
-              <Headphones className="h-4 w-4" />
-              <span>正版流媒体与官方频道</span>
+        {/* Official Channels & Media Interviews */}
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div className="border border-white/10 bg-[#121417] p-6">
+            <div className="mb-4 font-mono-tech text-xs tracking-wider text-[#d6b27c] uppercase">
+              STREAMING · 音乐与官方频道
             </div>
-            <div className="space-y-3">
+            <div className="divide-y divide-white/8">
               {musicLinks.map((item) => (
                 <a
                   key={item.id}
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 transition hover:border-[#6ca9bf]/40 hover:bg-white/[0.05]"
+                  className="group flex items-start justify-between gap-3 py-3"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-[#edf1f5] group-hover:text-[#bae4f2]">
+                    <div className="text-sm font-semibold text-white group-hover:text-[#d6b27c]">
                       {item.title}
                     </div>
-                    <p className="mt-1 text-xs text-[#9aa7b8]">{item.description}</p>
+                    <p className="mt-0.5 text-xs text-[#a1a6b0]">{item.description}</p>
                   </div>
-                  <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[#647285] group-hover:text-white" />
+                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#6e7480] group-hover:text-white" />
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="glass-panel rounded-2xl p-6">
-            <div className="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wider text-[#d4a367] uppercase font-mono-tech">
-              <BookOpen className="h-4 w-4" />
-              <span>媒体深度专访与报道</span>
+          <div className="border border-white/10 bg-[#121417] p-6">
+            <div className="mb-4 font-mono-tech text-xs tracking-wider text-[#d6b27c] uppercase">
+              PRESS · 媒体深度报道
             </div>
-            <div className="space-y-3">
+            <div className="divide-y divide-white/8">
               {interviewLinks.map((item) => (
                 <a
                   key={item.id}
                   href={item.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-start justify-between gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5 transition hover:border-[#d4a367]/40 hover:bg-white/[0.05]"
+                  className="group flex items-start justify-between gap-3 py-3"
                 >
                   <div>
-                    <div className="text-sm font-semibold text-[#edf1f5] group-hover:text-[#f4d7b0]">
+                    <div className="text-sm font-semibold text-white group-hover:text-[#d6b27c]">
                       {item.title}
                     </div>
-                    <p className="mt-1 text-xs text-[#9aa7b8]">{item.description}</p>
+                    <p className="mt-0.5 text-xs text-[#a1a6b0]">{item.description}</p>
                   </div>
-                  <ExternalLink className="mt-0.5 h-4 w-4 shrink-0 text-[#647285] group-hover:text-white" />
+                  <ArrowUpRight className="mt-0.5 h-4 w-4 shrink-0 text-[#6e7480] group-hover:text-white" />
                 </a>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Editorial Footer */}
-        <footer className="mt-16 border-t border-white/8 pt-8 text-xs leading-relaxed text-[#647285]">
+        {/* Footer */}
+        <footer className="mt-14 border-t border-white/10 pt-6 text-xs leading-relaxed text-[#6e7480]">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
-              <div className="font-mono-tech tracking-wider text-[#9aa7b8]">
-                {credit.seriesName} · {credit.volumeLabel}
+              <div className="font-mono-tech text-[#a1a6b0]">
+                {credit.seriesName} · {credit.volumeLabel} · Last Updated {credit.lastUpdated}
               </div>
-              <p className="mt-1.5 max-w-2xl">{credit.disclaimer}</p>
+              <p className="mt-1 max-w-2xl">{credit.disclaimer}</p>
             </div>
-            <div className="shrink-0 font-mono-tech text-[11px] text-[#647285]">
-              3D Vinyl Shelf powered by LeiBox (ref: Filatov Design Deadwax)
+            <div className="shrink-0 font-mono-tech text-[11px]">
+              3D Vinyl Shelf via LeiBox (Filatov Design Deadwax)
             </div>
           </div>
         </footer>

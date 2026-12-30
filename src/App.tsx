@@ -2,10 +2,11 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ASEN_ARCHIVE } from './data/asen';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { SymbolsSection } from './components/SymbolsSection';
 import { VinylDiscographySection } from './components/VinylDiscographySection';
+import { FeatLyricsSection } from './components/FeatLyricsSection';
 import { TimelineSection } from './components/TimelineSection';
 import { VideoVaultSection } from './components/VideoVaultSection';
+import { SymbolsSection } from './components/SymbolsSection';
 import { AfeeSourceSection } from './components/AfeeSourceSection';
 
 export default function App() {
@@ -23,17 +24,17 @@ export default function App() {
     []
   );
 
-  const featuredAlbums = useMemo(() => {
-    const ids = ['rel-afterrain', 'rel-last', 'rel-nesa', 'rel-dbd'];
-    return ids
-      .map((id) => albumsById.get(id))
-      .filter((a): a is NonNullable<typeof a> => Boolean(a));
-  }, [albumsById]);
-
-  const pkuVideoUrl = useMemo(
-    () => ASEN_ARCHIVE.videos.find((v) => v.id === 'vid-pku')?.url,
-    []
+  const latestAlbum = useMemo(
+    () => albumsById.get('rel-afterrain') ?? ASEN_ARCHIVE.discography[ASEN_ARCHIVE.discography.length - 1],
+    [albumsById]
   );
+
+  const spotlightVideos = useMemo(() => {
+    const ids = ['vid-pku', 'vid-ncm-interview', 'vid-shengyin'];
+    return ids
+      .map((id) => ASEN_ARCHIVE.videos.find((v) => v.id === id))
+      .filter((v): v is NonNullable<typeof v> => Boolean(v));
+  }, []);
 
   const handleSelectAlbumAndScroll = useCallback((albumId: string) => {
     setSelectedAlbumId(albumId);
@@ -51,9 +52,8 @@ export default function App() {
     }
   }, []);
 
-  // Scroll spy for nav sections & timeline years
   useEffect(() => {
-    const sectionIds = ['hero', 'symbols', 'discography', 'timeline', 'videos', 'afee-source'];
+    const sectionIds = ['hero', 'discography', 'feat-lyrics', 'timeline', 'videos', 'symbols', 'afee-source'];
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -62,7 +62,7 @@ export default function App() {
           }
         }
       },
-      { rootMargin: '-35% 0px -55% 0px', threshold: 0.01 }
+      { rootMargin: '-30% 0px -60% 0px', threshold: 0.01 }
     );
 
     sectionIds.forEach((id) => {
@@ -94,52 +94,47 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#07090d] text-[#edf1f5]">
-      {/* Persistent Atmosphere */}
-      <div aria-hidden="true" className="asen-rain-glow pointer-events-none fixed inset-0 z-0" />
-      <div aria-hidden="true" className="asen-grain pointer-events-none fixed inset-0 z-0 opacity-60" />
+    <div className="min-h-screen bg-[#0b0c0e] text-[#ededef]">
+      <Navbar credit={ASEN_ARCHIVE.credit} activeSection={activeSection} />
 
-      <div className="relative z-10">
-        <Navbar credit={ASEN_ARCHIVE.credit} activeSection={activeSection} />
+      <main>
+        <HeroSection
+          profile={ASEN_ARCHIVE.profile}
+          credit={ASEN_ARCHIVE.credit}
+          latestAlbum={latestAlbum}
+          spotlightVideos={spotlightVideos}
+        />
 
-        <main>
-          <HeroSection
-            profile={ASEN_ARCHIVE.profile}
-            credit={ASEN_ARCHIVE.credit}
-            featuredAlbums={featuredAlbums}
-            pkuVideoUrl={pkuVideoUrl}
-            onSelectAlbum={handleSelectAlbumAndScroll}
-          />
+        <VinylDiscographySection
+          albums={ASEN_ARCHIVE.discography}
+          selectedAlbumId={selectedAlbumId}
+          onSelectAlbum={setSelectedAlbumId}
+          afeeById={afeeById}
+          onJumpToYear={handleJumpToYear}
+        />
 
-          <SymbolsSection symbols={ASEN_ARCHIVE.symbols} />
+        <FeatLyricsSection tracks={ASEN_ARCHIVE.featTracks} />
 
-          <VinylDiscographySection
-            albums={ASEN_ARCHIVE.discography}
-            selectedAlbumId={selectedAlbumId}
-            onSelectAlbum={setSelectedAlbumId}
-            afeeById={afeeById}
-            onJumpToYear={handleJumpToYear}
-          />
+        <TimelineSection
+          eras={ASEN_ARCHIVE.eras}
+          timeline={ASEN_ARCHIVE.timeline}
+          albumsById={albumsById}
+          afeeById={afeeById}
+          activeYear={activeYear}
+          onSelectAlbum={handleSelectAlbumAndScroll}
+        />
 
-          <TimelineSection
-            eras={ASEN_ARCHIVE.eras}
-            timeline={ASEN_ARCHIVE.timeline}
-            albumsById={albumsById}
-            afeeById={afeeById}
-            activeYear={activeYear}
-            onSelectAlbum={handleSelectAlbumAndScroll}
-          />
+        <VideoVaultSection videos={ASEN_ARCHIVE.videos} />
 
-          <VideoVaultSection videos={ASEN_ARCHIVE.videos} />
+        <SymbolsSection symbols={ASEN_ARCHIVE.symbols} />
 
-          <AfeeSourceSection
-            credit={ASEN_ARCHIVE.credit}
-            afeeSeries={ASEN_ARCHIVE.afeeSeries}
-            externalLinks={ASEN_ARCHIVE.externalLinks}
-            onJumpToYear={handleJumpToYear}
-          />
-        </main>
-      </div>
+        <AfeeSourceSection
+          credit={ASEN_ARCHIVE.credit}
+          afeeSeries={ASEN_ARCHIVE.afeeSeries}
+          externalLinks={ASEN_ARCHIVE.externalLinks}
+          onJumpToYear={handleJumpToYear}
+        />
+      </main>
     </div>
   );
 }

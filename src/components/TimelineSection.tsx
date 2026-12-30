@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Disc3, ExternalLink, MapPin, Play, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Disc, MapPin } from 'lucide-react';
 import type { AfeeEpisode, AlbumRelease, Era, EventCategory, TimelineYear } from '../types/archive';
 import { resolveAlbumCover } from '../utils/coverArt';
 
@@ -19,7 +19,7 @@ const FILTER_TABS: { key: FilterKey; label: string; categories: EventCategory[] 
   { key: 'works', label: '专辑与作品', categories: ['album', 'release'] },
   { key: 'bio', label: '生平与厂牌', categories: ['bio', 'collective'] },
   { key: 'stage', label: '舞台与巡演', categories: ['stage'] },
-  { key: 'media', label: '演讲与采访', categories: ['media'] },
+  { key: 'media', label: '演讲与专访', categories: ['media'] },
 ];
 
 export const TimelineSection: React.FC<TimelineSectionProps> = ({
@@ -31,7 +31,6 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
   onSelectAlbum,
 }) => {
   const [filter, setFilter] = useState<FilterKey>('all');
-
   const eraById = useMemo(() => new Map(eras.map((e) => [e.id, e])), [eras]);
 
   const filteredTimeline = useMemo(() => {
@@ -45,61 +44,55 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
       .filter((y) => y.events.length > 0);
   }, [timeline, filter]);
 
-  // Track which era headers we've already rendered
   const renderedEras = new Set<string>();
 
   return (
-    <section id="timeline" className="relative border-b border-white/8 py-20 sm:py-24">
+    <section id="timeline" className="border-b border-white/10 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Header */}
-        <div className="mb-10 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
           <div>
-            <p className="font-mono-tech text-xs tracking-[0.24em] text-[#d4a367] uppercase">
-              03 · COMPLETE CHRONOLOGY · 1996 — 2026
+            <p className="font-mono-tech text-xs tracking-widest text-[#d6b27c] uppercase">
+              03 · CHRONOLOGY · 1996—2026
             </p>
-            <h2 className="mt-2 font-editorial text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              艾志恒 Asen 完整生平编年史
+            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              艾志恒 Asen 完整人物编年史
             </h2>
-            <p className="mt-2 max-w-xl text-sm text-[#9aa7b8]">
-              四大篇章、11 个核实年份节点。支持按维度筛选，每一张重要唱片与影像均可一键联动黑胶书架或直达核实视频。
+            <p className="mt-1.5 text-xs text-[#a1a6b0] sm:text-sm">
+              参考人物志档案索引方式：每个年份节点直接挂载对应网易云专辑、官方 MV、纪录片、高校演讲与阿菲《人物开荒》对应集数。
             </p>
           </div>
 
-          {/* Filter Pills */}
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="生平筛选">
-            {FILTER_TABS.map((tab) => {
-              const active = filter === tab.key;
-              return (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setFilter(tab.key)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition ${
-                    active
-                      ? 'bg-[#edf1f5] text-[#07090d]'
-                      : 'border border-white/12 bg-white/[0.03] text-[#9aa7b8] hover:border-white/25 hover:text-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="编年筛选">
+            {FILTER_TABS.map((tab) => (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={filter === tab.key}
+                onClick={() => setFilter(tab.key)}
+                className={`px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  filter === tab.key
+                    ? 'bg-[#ededef] text-[#0b0c0e]'
+                    : 'border border-white/12 bg-[#121417] text-[#a1a6b0] hover:text-white'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Mobile Sticky Year Strip */}
-        <div className="sticky top-16 z-30 -mx-4 mb-8 border-y border-white/8 bg-[#07090d]/90 px-4 py-2.5 backdrop-blur-xl lg:hidden">
+        {/* Mobile Year Quick Jump */}
+        <div className="sticky top-14 z-30 -mx-4 mb-8 border-y border-white/10 bg-[#0b0c0e]/95 px-4 py-2 backdrop-blur-md lg:hidden">
           <div className="flex gap-2 overflow-x-auto">
             {filteredTimeline.map((item) => (
               <a
                 key={item.year}
                 href={`#${item.anchorId}`}
-                className={`shrink-0 rounded-full px-3 py-1 font-mono-tech text-xs transition ${
+                className={`shrink-0 px-2.5 py-1 font-mono-tech text-xs ${
                   activeYear === item.year
-                    ? 'bg-[#d4a367] font-semibold text-[#07090d]'
-                    : 'bg-white/[0.05] text-[#9aa7b8]'
+                    ? 'bg-[#d6b27c] font-semibold text-[#0b0c0e]'
+                    : 'bg-[#121417] text-[#a1a6b0]'
                 }`}
               >
                 {item.year}
@@ -108,72 +101,43 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
           </div>
         </div>
 
-        <div className="grid gap-10 lg:grid-cols-[1fr_170px]">
-          {/* Main Timeline Column */}
-          <div className="space-y-12">
+        <div className="grid gap-10 lg:grid-cols-[1fr_140px]">
+          <div className="space-y-10">
             {filteredTimeline.map((yearBlock) => {
               const era = eraById.get(yearBlock.eraId);
               const showEraBanner = era && !renderedEras.has(era.id);
               if (era) renderedEras.add(era.id);
 
               return (
-                <div key={yearBlock.year} id={yearBlock.anchorId} className="scroll-mt-28">
-                  {/* Era Chapter Banner */}
+                <div key={yearBlock.year} id={yearBlock.anchorId} className="scroll-mt-24">
                   {showEraBanner && era && (
-                    <div className="mb-8 rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.05] via-white/[0.02] to-transparent p-5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-3">
-                          <span
-                            className="h-2.5 w-2.5 rounded-full"
-                            style={{ backgroundColor: era.accentHex }}
-                          />
-                          <span
-                            className="font-mono-tech text-xs font-semibold tracking-[0.2em]"
-                            style={{ color: era.accentHex }}
-                          >
-                            {era.code} · {era.yearRange}
-                          </span>
-                        </div>
-                        <span className="font-mono-tech text-[11px] text-[#647285] uppercase">
-                          {era.enTitle}
-                        </span>
+                    <div className="mb-6 border-t-2 border-[#d6b27c] bg-[#121417] p-5">
+                      <div className="flex items-center justify-between font-mono-tech text-xs text-[#d6b27c]">
+                        <span>{era.code}</span>
+                        <span>{era.yearRange}</span>
                       </div>
-                      <h3 className="mt-2 font-editorial text-2xl font-bold text-white">
-                        {era.title}
-                      </h3>
-                      <p className="mt-1 text-sm text-[#9aa7b8]">{era.summary}</p>
+                      <h3 className="mt-1.5 text-xl font-bold text-white">{era.title}</h3>
+                      <p className="mt-1 text-xs leading-relaxed text-[#a1a6b0] sm:text-sm">
+                        {era.summary}
+                      </p>
                     </div>
                   )}
 
-                  {/* Year Row */}
-                  <div className="relative pl-6 sm:pl-10">
-                    {/* Vertical Axis Line */}
-                    <div
-                      aria-hidden="true"
-                      className="absolute top-2 bottom-0 left-1.5 w-px bg-gradient-to-b from-[#d4a367]/60 via-white/12 to-transparent sm:left-2.5"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute top-2 left-0 h-3.5 w-3.5 rounded-full border-2 border-[#07090d] shadow sm:left-1"
-                      style={{ backgroundColor: era?.accentHex ?? '#d4a367' }}
-                    />
-
-                    {/* Year Heading */}
-                    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
+                  <div className="border-l border-white/12 pl-5 sm:pl-7">
+                    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
                       <div className="flex flex-wrap items-baseline gap-3">
-                        <span className="font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        <span className="font-mono-tech text-2xl font-bold text-white sm:text-3xl">
                           {yearBlock.year}
                         </span>
-                        <span className="text-sm font-medium text-[#f2d6b3]">
+                        <span className="text-sm font-semibold text-[#d6b27c]">
                           {yearBlock.chapterLabel}
                         </span>
-                        <span className="inline-flex items-center gap-1 font-mono-tech text-xs text-[#647285]">
+                        <span className="inline-flex items-center gap-1 font-mono-tech text-xs text-[#6e7480]">
                           <MapPin className="h-3 w-3" />
                           {yearBlock.location}
                         </span>
                       </div>
 
-                      {/* Linked Afee Episodes */}
                       <div className="flex flex-wrap gap-1.5">
                         {yearBlock.afeeEpisodeIds.map((epId) => {
                           const ep = afeeById.get(epId);
@@ -184,102 +148,88 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
                               href={ep.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1 rounded-full border border-[#d4a367]/30 bg-[#d4a367]/10 px-2.5 py-0.5 font-mono-tech text-[11px] text-[#f4d7b0] transition hover:bg-[#d4a367]/22"
+                              className="inline-flex items-center gap-1 border border-white/12 bg-[#121417] px-2 py-0.5 font-mono-tech text-[11px] text-[#d6b27c] transition-colors hover:border-[#d6b27c]"
                             >
                               <span>阿菲 {ep.episodeNumber}</span>
-                              <ExternalLink className="h-2.5 w-2.5" />
+                              <ArrowUpRight className="h-3 w-3" />
                             </a>
                           );
                         })}
                       </div>
                     </div>
 
-                    {/* Event Cards */}
-                    <div className="space-y-4">
+                    <div className="space-y-3">
                       {yearBlock.events.map((ev) => {
                         const linkedAlbum = ev.albumRefId ? albumsById.get(ev.albumRefId) : undefined;
                         return (
-                          <article
-                            key={ev.id}
-                            className={`glass-panel glass-panel-hover rounded-2xl p-5 sm:p-6 ${
-                              ev.isAlbumHighlight
-                                ? 'border-[#d4a367]/35 bg-gradient-to-br from-[#d4a367]/[0.08] via-[#111622]/90 to-[#0b0e15]/95'
-                                : ''
-                            }`}
-                          >
+                          <article key={ev.id} className="archive-card p-5">
                             <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                               <div className="flex-1">
-                                <div className="flex flex-wrap items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
                                   {ev.dateLabel && (
-                                    <span className="font-mono-tech text-xs text-[#6ca9bf]">
-                                      {ev.dateLabel}
-                                    </span>
-                                  )}
-                                  {ev.isMilestone && (
-                                    <span className="inline-flex items-center gap-1 rounded bg-[#d4a367]/18 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#f4d7b0]">
-                                      <Sparkles className="h-2.5 w-2.5" />
-                                      关键节点
-                                    </span>
+                                    <span className="text-[#d6b27c]">{ev.dateLabel}</span>
                                   )}
                                   {ev.tags.map((tag) => (
                                     <span
                                       key={tag}
-                                      className="rounded-md border border-white/8 bg-white/[0.04] px-2 py-0.5 text-[11px] text-[#9aa7b8]"
+                                      className="border border-white/10 bg-[#0b0c0e] px-2 py-0.5 text-[#8d939e]"
                                     >
                                       {tag}
                                     </span>
                                   ))}
                                 </div>
 
-                                <h4 className="mt-2.5 text-lg font-bold leading-snug text-[#edf1f5]">
+                                <h4 className="mt-2.5 text-base font-bold leading-snug text-white sm:text-lg">
                                   {ev.title}
                                 </h4>
-                                <p className="mt-2 text-sm leading-relaxed text-[#9aa7b8]">
+                                <p className="mt-2 text-sm leading-relaxed text-[#a1a6b0]">
                                   {ev.summary}
                                 </p>
 
-                                {/* Action Buttons */}
-                                {(ev.videoUrl || linkedAlbum) && (
-                                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                                {/* Multi-link Archival Bar (sunge.online style dense links) */}
+                                {(ev.links?.length || linkedAlbum) && (
+                                  <div className="mt-4 flex flex-wrap gap-2 border-t border-white/8 pt-3">
                                     {linkedAlbum && (
                                       <button
                                         type="button"
                                         onClick={() => onSelectAlbum(linkedAlbum.id)}
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#d4a367]/40 bg-[#d4a367]/12 px-3.5 py-1.5 text-xs font-medium text-[#f4d7b0] transition hover:bg-[#d4a367]/24"
+                                        className="inline-flex items-center gap-1.5 border border-[#d6b27c]/40 bg-[#d6b27c]/10 px-2.5 py-1 text-xs font-medium text-[#f0dec0] transition-colors hover:bg-[#d6b27c]/20"
                                       >
-                                        <Disc3 className="h-3.5 w-3.5" />
-                                        <span>在黑胶书架查看《{linkedAlbum.title}》</span>
+                                        <Disc className="h-3.5 w-3.5" />
+                                        <span>书架查看《{linkedAlbum.title}》</span>
                                       </button>
                                     )}
-                                    {ev.videoUrl && (
+                                    {ev.links?.map((link) => (
                                       <a
-                                        href={ev.videoUrl}
+                                        key={link.url}
+                                        href={link.url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 rounded-full border border-[#6ca9bf]/40 bg-[#6ca9bf]/12 px-3.5 py-1.5 text-xs font-medium text-[#bae4f2] transition hover:bg-[#6ca9bf]/24 hover:text-white"
+                                        className="inline-flex items-center gap-1 border border-white/12 bg-[#0b0c0e] px-2.5 py-1 text-xs text-[#d8dce3] transition-colors hover:border-[#d6b27c] hover:text-[#d6b27c]"
                                       >
-                                        <Play className="h-3 w-3" />
-                                        <span>{ev.videoLabel ?? '查看核实影像'}</span>
-                                        <ExternalLink className="h-3 w-3" />
+                                        <span className="font-mono-tech text-[10px] text-[#6e7480]">
+                                          [{link.platform}]
+                                        </span>
+                                        <span>{link.label}</span>
+                                        <ArrowUpRight className="h-3 w-3 shrink-0" />
                                       </a>
-                                    )}
+                                    ))}
                                   </div>
                                 )}
                               </div>
 
-                              {/* Linked Real Album Cover Thumbnail */}
                               {linkedAlbum && (
                                 <button
                                   type="button"
                                   onClick={() => onSelectAlbum(linkedAlbum.id)}
-                                  title={`查看《${linkedAlbum.title}》详情`}
-                                  className="group relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 shadow-lg transition hover:border-[#d4a367]/60 sm:h-28 sm:w-28"
+                                  className="h-20 w-20 shrink-0 overflow-hidden border border-white/15 bg-[#0b0c0e] sm:h-24 sm:w-24"
+                                  title={`查看《${linkedAlbum.title}》`}
                                 >
                                   <img
                                     src={resolveAlbumCover(linkedAlbum)}
                                     alt={`${linkedAlbum.title} 封面`}
                                     loading="lazy"
-                                    className="h-full w-full object-cover transition duration-500 group-hover:scale-108"
+                                    className="h-full w-full object-cover"
                                   />
                                 </button>
                               )}
@@ -294,33 +244,28 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
             })}
           </div>
 
-          {/* Desktop Sticky Year Ruler */}
-          <aside className="hidden lg:block" aria-label="年代标尺">
-            <div className="sticky top-24 rounded-2xl border border-white/8 bg-[#0c1018]/80 p-4 backdrop-blur-xl">
-              <div className="mb-3 font-mono-tech text-[10px] tracking-[0.2em] text-[#647285] uppercase">
-                YEAR RULER
+          {/* Desktop Year Index */}
+          <aside className="hidden lg:block" aria-label="年份目录">
+            <div className="sticky top-20 border border-white/10 bg-[#121417] p-3">
+              <div className="mb-2 border-b border-white/8 pb-2 font-mono-tech text-[10px] tracking-widest text-[#6e7480] uppercase">
+                YEAR INDEX
               </div>
-              <ul className="space-y-1">
-                {filteredTimeline.map((item) => {
-                  const isActive = activeYear === item.year;
-                  return (
-                    <li key={item.year}>
-                      <a
-                        href={`#${item.anchorId}`}
-                        className={`flex items-center justify-between rounded-lg px-2.5 py-1.5 font-mono-tech text-xs transition ${
-                          isActive
-                            ? 'bg-[#d4a367]/16 font-semibold text-[#f4d7b0] ring-1 ring-[#d4a367]/35'
-                            : 'text-[#647285] hover:bg-white/[0.04] hover:text-[#edf1f5]'
-                        }`}
-                      >
-                        <span>{item.year}</span>
-                        {item.hasAlbumMilestone && (
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#d4a367]" title="核心专辑年份" />
-                        )}
-                      </a>
-                    </li>
-                  );
-                })}
+              <ul className="space-y-0.5">
+                {filteredTimeline.map((item) => (
+                  <li key={item.year}>
+                    <a
+                      href={`#${item.anchorId}`}
+                      className={`flex items-center justify-between px-2 py-1 font-mono-tech text-xs transition-colors ${
+                        activeYear === item.year
+                          ? 'bg-[#d6b27c] font-semibold text-[#0b0c0e]'
+                          : 'text-[#8d939e] hover:bg-white/[0.04] hover:text-white'
+                      }`}
+                    >
+                      <span>{item.year}</span>
+                      {item.hasAlbumMilestone && <span className="text-[10px]">●</span>}
+                    </a>
+                  </li>
+                ))}
               </ul>
             </div>
           </aside>

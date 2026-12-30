@@ -1,240 +1,165 @@
 import React from 'react';
-import { ArrowDownRight, Disc3, ExternalLink, MapPin, Mic2, Play, Sparkles } from 'lucide-react';
-import type { AlbumRelease, ArtistProfile, CreditInfo } from '../types/archive';
+import { ArrowUpRight, Disc, Film, Headphones, Mic2 } from 'lucide-react';
+import type { AlbumRelease, ArtistProfile, CreditInfo, VideoArchiveItem } from '../types/archive';
 import { resolveAlbumCover } from '../utils/coverArt';
-import { ButterflySymbol, SmallTownSymbol } from './AsenSymbols';
 
 interface HeroSectionProps {
   profile: ArtistProfile;
   credit: CreditInfo;
-  featuredAlbums: AlbumRelease[];
-  pkuVideoUrl?: string;
-  onSelectAlbum: (albumId: string) => void;
+  latestAlbum: AlbumRelease;
+  spotlightVideos: VideoArchiveItem[];
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   profile,
   credit,
-  featuredAlbums,
-  pkuVideoUrl,
-  onSelectAlbum,
+  latestAlbum,
+  spotlightVideos,
 }) => {
-  const primaryCover = featuredAlbums[0];
-  const secondaryCovers = featuredAlbums.slice(1, 4);
-
   return (
-    <section
-      id="hero"
-      className="relative overflow-hidden border-b border-white/8 pt-12 pb-20 sm:pt-16 sm:pb-24"
-    >
-      {/* Subtle large background mirrored watermark */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-10 right-0 select-none font-display text-[22vw] leading-none font-extrabold tracking-tighter text-white/[0.025]"
-      >
-        NESA
-      </div>
-
+    <section id="hero" className="border-b border-white/10 pt-12 pb-16 sm:pt-16 sm:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        {/* Source Attribution Eyebrow */}
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          <a
-            href="#afee-source"
-            className="inline-flex items-center gap-2 rounded-full border border-[#d4a367]/35 bg-[#d4a367]/10 px-4 py-1.5 text-xs font-medium text-[#f1d4ad] transition hover:bg-[#d4a367]/18"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#d4a367]" />
-            <span>{credit.seriesName} · {credit.volumeLabel}</span>
-          </a>
-          <a
-            href={credit.douyinUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs text-[#9aa7b8] transition hover:border-white/20 hover:text-white"
-          >
-            <span>内容源自抖音博主「{credit.creatorName}」</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+        {/* Archival Masthead Metadata Bar */}
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4 text-xs text-[#a1a6b0]">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-tech">
+            <span className="text-[#d6b27c]">{credit.seriesName}</span>
+            <span>{credit.volumeLabel}</span>
+            <span>{profile.birthPlace} · {profile.coordinates}</span>
+          </div>
+          <div className="font-mono-tech text-[11px] text-[#6e7480]">
+            最后更新：{credit.lastUpdated} · 资料源自「{credit.creatorName}」
+          </div>
         </div>
 
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
-          {/* Left: Monumental Editorial Copy */}
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+          {/* Left: Clean Editorial Biography Lead */}
           <div>
-            <div className="mb-4 flex items-center gap-3 font-mono-tech text-xs tracking-[0.22em] text-[#6ca9bf] uppercase">
-              <MapPin className="h-3.5 w-3.5" />
-              <span>{profile.birthPlace}</span>
-              <span className="text-white/25">·</span>
-              <span>{profile.coordinates}</span>
-            </div>
-
-            <h1 className="font-display text-5xl leading-[1.04] font-extrabold tracking-tight text-white sm:text-6xl lg:text-7xl">
-              {profile.stageName}{' '}
-              <span className="font-editorial font-normal text-[#f2d6b3]">{profile.chineseName}</span>
+            <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+              {profile.chineseName}{' '}
+              <span className="font-semibold text-[#a1a6b0]">{profile.stageName}</span>
             </h1>
 
-            <p className="mt-4 font-editorial text-2xl tracking-wide text-[#c9d4e3] sm:text-3xl">
+            <p className="mt-4 text-lg font-medium text-[#d6b27c] sm:text-xl">
               {profile.heroSubtitle}
             </p>
 
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#9aa7b8] sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-[#a1a6b0] sm:text-[15px]">
               {profile.tagline}
             </p>
 
-            {/* Signature Lyric & PKU Callout */}
-            <div className="mt-7 rounded-2xl border border-[#d4a367]/25 bg-gradient-to-r from-[#d4a367]/10 via-[#111620]/90 to-transparent p-4 sm:p-5">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <p className="font-editorial text-lg text-[#f7e7cf] sm:text-xl">
-                    “{profile.signatureQuote.lyric}”
-                  </p>
-                  <p className="mt-1.5 text-xs text-[#9aa7b8]">
-                    —— 《{profile.signatureQuote.track}》 · {profile.signatureQuote.context}
-                  </p>
-                </div>
-                {pkuVideoUrl && (
-                  <a
-                    href={pkuVideoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#6ca9bf]/40 bg-[#6ca9bf]/12 px-3.5 py-1.5 text-xs font-medium text-[#bae4f2] transition hover:bg-[#6ca9bf]/24 hover:text-white"
-                  >
-                    <Mic2 className="h-3.5 w-3.5" />
-                    <span>观看北大演讲完整版</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                )}
-              </div>
-            </div>
-
-            {/* Primary Actions */}
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            {/* Primary Direct Links — NetEase Cloud Music First */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
-                href="#discography"
-                className="inline-flex items-center gap-2 rounded-full bg-[#edf1f5] px-6 py-3 text-sm font-semibold text-[#07090d] transition hover:bg-[#f4d7b0]"
+                href={profile.neteaseArtistUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-[#ededef] px-5 py-2.5 text-sm font-semibold text-[#0b0c0e] transition-colors hover:bg-[#d6b27c]"
               >
-                <Disc3 className="h-4 w-4" />
-                <span>翻阅 3D 黑胶唱片书架</span>
+                <Headphones className="h-4 w-4" />
+                <span>网易云音乐听歌主页</span>
+                <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
                 href="#timeline"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-6 py-3 text-sm font-medium text-[#edf1f5] transition hover:border-[#d4a367]/45 hover:bg-white/[0.08]"
+                className="inline-flex items-center gap-2 border border-white/15 bg-[#121417] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/35"
               >
-                <span>进入 1996–2026 编年史</span>
-                <ArrowDownRight className="h-4 w-4" />
+                <span>查阅完整编年史</span>
+              </a>
+              <a
+                href={credit.douyinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 border border-white/10 px-4 py-2.5 text-sm text-[#a1a6b0] transition-colors hover:border-[#d6b27c]/60 hover:text-white"
+              >
+                <span>阿菲抖音原帖</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
 
-            {/* Compact Fact Strip */}
-            <div className="mt-10 grid grid-cols-2 gap-3 border-t border-white/8 pt-6 sm:grid-cols-4">
+            {/* Clean Archival Index Table */}
+            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/10 pt-6 sm:grid-cols-4">
               <div>
-                <div className="font-mono-tech text-[11px] tracking-widest text-[#647285] uppercase">出生日期</div>
-                <div className="mt-1 font-mono-tech text-sm font-medium text-[#edf1f5]">{profile.birthDate}</div>
+                <dt className="font-mono-tech text-[11px] text-[#6e7480]">出生</dt>
+                <dd className="mt-1 font-mono-tech text-sm text-white">{profile.birthDate}</dd>
               </div>
               <div>
-                <div className="font-mono-tech text-[11px] tracking-widest text-[#647285] uppercase">所属厂牌</div>
-                <div className="mt-1 font-display text-sm font-bold text-[#d4a367]">{profile.collective}</div>
+                <dt className="font-mono-tech text-[11px] text-[#6e7480]">厂牌</dt>
+                <dd className="mt-1 text-sm font-semibold text-white">{profile.collective}</dd>
               </div>
               <div>
-                <div className="font-mono-tech text-[11px] tracking-widest text-[#647285] uppercase">核心母题</div>
-                <div className="mt-1 text-sm font-medium text-[#edf1f5]">{profile.coreMotif}</div>
+                <dt className="font-mono-tech text-[11px] text-[#6e7480]">唱片与合作</dt>
+                <dd className="mt-1 font-mono-tech text-sm text-white">9 专辑 · 10 Feat</dd>
               </div>
               <div>
-                <div className="font-mono-tech text-[11px] tracking-widest text-[#647285] uppercase">档案规模</div>
-                <div className="mt-1 font-mono-tech text-sm font-medium text-[#6ca9bf]">9 专辑 · 6 集 · 13 影像</div>
+                <dt className="font-mono-tech text-[11px] text-[#6e7480]">核实影像</dt>
+                <dd className="mt-1 font-mono-tech text-sm text-[#d6b27c]">20 条直达 + 6 集开荒</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Right: Layered Real Album Covers + Vinyl & Personal Symbols */}
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-            <div className="glass-panel relative rounded-3xl p-5 sm:p-6">
-              {/* Top Coordinates & Symbol Stamp */}
-              <div className="mb-4 flex items-center justify-between text-[11px] font-mono-tech text-[#9aa7b8]">
-                <span className="inline-flex items-center gap-1.5">
-                  <SmallTownSymbol className="h-4 w-4 text-[#d4a367]" />
-                  <span>XIANFENG → WORLD</span>
-                </span>
-                <span className="inline-flex items-center gap-1.5 text-[#6ca9bf]">
-                  <ButterflySymbol className="h-4 w-4" />
-                  <span>OFFICIAL ARTWORK</span>
-                </span>
+          {/* Right: Curated Direct-Access Archive Desk (No fake spinning disc!) */}
+          <div className="archive-card p-5">
+            <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="font-mono-tech text-[11px] tracking-wider text-[#d6b27c] uppercase">
+                FEATURED · 必看与最新直达
+              </span>
+              <span className="font-mono-tech text-[11px] text-[#6e7480]">DIRECT ACCESS</span>
+            </div>
+
+            {/* Latest Album Card with Real NetEase Cover -> Directly opens NetEase Cloud Music */}
+            <a
+              href={latestAlbum.neteaseUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center gap-4 border-b border-white/10 pb-4"
+            >
+              <img
+                src={resolveAlbumCover(latestAlbum)}
+                alt={`${latestAlbum.title} 官方封面`}
+                className="h-20 w-20 shrink-0 object-cover ring-1 ring-white/15"
+              />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-2 font-mono-tech text-[11px] text-[#d6b27c]">
+                  <Disc className="h-3 w-3" />
+                  <span>{latestAlbum.coverBadge} · 网易云音乐</span>
+                </div>
+                <div className="mt-1 text-base font-bold text-white group-hover:text-[#d6b27c]">
+                  《{latestAlbum.title}》
+                </div>
+                <div className="mt-0.5 truncate text-xs text-[#a1a6b0]">
+                  点击直达网易云音乐完整收听 →
+                </div>
               </div>
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6e7480] group-hover:text-white" />
+            </a>
 
-              {/* Main Featured Vinyl + Sleeve */}
-              {primaryCover && (
-                <div
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => onSelectAlbum(primaryCover.id)}
-                  onKeyDown={(e) => e.key === 'Enter' && onSelectAlbum(primaryCover.id)}
-                  className="group relative cursor-pointer overflow-hidden rounded-2xl border border-white/12 bg-[#0a0d14] p-4 transition hover:border-[#d4a367]/45"
+            {/* 3 High-Value Direct Watch Items: PKU Speech, NCM Exclusive Interview, Shengyin Documentary */}
+            <div className="mt-3 divide-y divide-white/8">
+              {spotlightVideos.slice(0, 3).map((vid) => (
+                <a
+                  key={vid.id}
+                  href={vid.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-start justify-between gap-3 py-3 transition-colors"
                 >
-                  <div className="relative flex items-center">
-                    {/* Album Cover */}
-                    <div className="relative z-10 aspect-square w-[70%] overflow-hidden rounded-xl shadow-2xl ring-1 ring-white/15">
-                      <img
-                        src={resolveAlbumCover(primaryCover)}
-                        alt={`${primaryCover.title} 专辑封面`}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-3">
-                        <span className="inline-block rounded bg-[#d4a367]/90 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-[#07090d]">
-                          {primaryCover.coverBadge}
-                        </span>
-                        <div className="mt-1 font-display text-lg font-bold text-white">
-                          《{primaryCover.title}》
-                        </div>
-                      </div>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2 font-mono-tech text-[11px] text-[#6e7480]">
+                      {vid.category === 'speech_interview' ? (
+                        <Mic2 className="h-3 w-3 text-[#d6b27c]" />
+                      ) : (
+                        <Film className="h-3 w-3 text-[#d6b27c]" />
+                      )}
+                      <span>{vid.badge}</span>
+                      {vid.duration && <span>· {vid.duration}</span>}
                     </div>
-
-                    {/* Peeking Spinning Vinyl */}
-                    <div className="relative -ml-14 aspect-square w-[54%] shrink-0 rounded-full border border-white/15 bg-[radial-gradient(circle_at_center,#1b2230_0%,#090b10_32%,#151b26_33%,#0a0d13_56%,#161d29_57%,#090c11_100%)] shadow-2xl transition-transform duration-500 group-hover:translate-x-3">
-                      <div className="animate-vinyl-slow flex h-full w-full items-center justify-center rounded-full">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#d4a367]/50 bg-[#121822] text-center">
-                          <span className="font-mono-tech text-[9px] font-semibold tracking-widest text-[#d4a367]">
-                            ASEN
-                            <br />
-                            {primaryCover.year}
-                          </span>
-                        </div>
-                      </div>
+                    <div className="mt-1 text-sm font-medium text-[#ededef] group-hover:text-[#d6b27c]">
+                      {vid.title}
                     </div>
                   </div>
-                </div>
-              )}
-
-              {/* Secondary Real Album Covers Strip */}
-              <div className="mt-4 grid grid-cols-3 gap-3">
-                {secondaryCovers.map((album) => (
-                  <button
-                    key={album.id}
-                    type="button"
-                    onClick={() => onSelectAlbum(album.id)}
-                    className="group relative overflow-hidden rounded-xl border border-white/10 bg-[#0b0f17] text-left transition hover:border-[#d4a367]/50"
-                  >
-                    <div className="aspect-square w-full overflow-hidden">
-                      <img
-                        src={resolveAlbumCover(album)}
-                        alt={`${album.title} 封面`}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-108"
-                      />
-                    </div>
-                    <div className="p-2">
-                      <div className="truncate text-xs font-semibold text-[#edf1f5]">{album.title}</div>
-                      <div className="font-mono-tech text-[10px] text-[#9aa7b8]">{album.year}</div>
-                    </div>
-                  </button>
-                ))}
-              </div>
-
-              {/* Bottom quick hint */}
-              <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-[11px] text-[#9aa7b8]">
-                <span>点击任意封面，在下方 3D 唱片书架抽出黑胶</span>
-                <a href="#videos" className="inline-flex items-center gap-1 text-[#d4a367] hover:underline">
-                  <Play className="h-3 w-3" />
-                  <span>影像库</span>
+                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#6e7480] group-hover:text-white" />
                 </a>
-              </div>
+              ))}
             </div>
           </div>
         </div>
