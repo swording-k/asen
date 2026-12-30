@@ -2,62 +2,108 @@
 
 @layer base {
   :root {
-    --bg-canvas: #0b0c0e;
-    --bg-surface: #121417;
-    --bg-surface-hover: #171a1f;
-    --text-primary: #ededef;
-    --text-secondary: #a1a6b0;
-    --text-muted: #6e7480;
-    --accent-gold: #d6b27c;
-    --border-line: rgba(255, 255, 255, 0.09);
-    --border-strong: rgba(255, 255, 255, 0.18);
-    --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", system-ui, -apple-system, sans-serif;
-    --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, monospace;
+    --bg-canvas: #0a0a0b;
+    --bg-elevated: #111113;
+    --bg-hover: #17171a;
+    --ink-primary: #f0efe9;
+    --ink-secondary: #9b9a94;
+    --ink-muted: #5f5e59;
+    --accent-brass: #d4b483;
+    --rule-hairline: rgba(240, 239, 233, 0.085);
+    --rule-strong: rgba(240, 239, 233, 0.18);
+    --font-sans: "PingFang SC", "Hiragino Sans GB", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif-en: "Cormorant Garamond", Georgia, serif;
+    --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
   }
 
   html {
     scroll-behavior: smooth;
     background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    color: var(--ink-primary);
     font-family: var(--font-sans);
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-weight: 400;
+    letter-spacing: 0.01em;
   }
 
   body {
     margin: 0;
     background-color: var(--bg-canvas);
-    color: var(--text-primary);
+    color: var(--ink-primary);
     overflow-x: clip;
   }
 }
 
-.font-mono-tech {
+/* Sculptural editorial serif strictly for English display titles & years */
+.font-serif-display {
+  font-family: var(--font-serif-en);
+  letter-spacing: -0.02em;
+}
+
+.font-mono-index {
   font-family: var(--font-mono);
 }
 
-/* Archival editorial surface — clean solid tone, crisp 1px rules, zero AI glow */
-.archive-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-line);
-  transition: border-color 200ms ease, background-color 200ms ease;
+/* Subtle tactile editorial row */
+.editorial-row {
+  border-bottom: 1px solid var(--rule-hairline);
+  transition: background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
 }
 
-.archive-card:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-surface-hover);
+.editorial-row:hover {
+  background-color: rgba(240, 239, 233, 0.025);
+}
+
+/* Smooth custom vinyl disc grooves */
+.vinyl-disc-surface {
+  background:
+    radial-gradient(circle at center, transparent 30.5%, rgba(255, 255, 255, 0.08) 31%, transparent 31.6%),
+    repeating-radial-gradient(circle at center, #141416 0px, #141416 1.5px, #1d1d21 1.5px, #1d1d21 3px),
+    #111113;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+}
+
+.vinyl-disc-sheen {
+  background: conic-gradient(
+    from 205deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.14) 24deg,
+    transparent 52deg,
+    transparent 185deg,
+    rgba(255, 255, 255, 0.09) 210deg,
+    transparent 238deg
+  );
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vinyl-spinning {
+  animation: slow-spin 22s linear infinite;
 }
 
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0c0e;
+  background: #0a0a0b;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(240, 239, 233, 0.16);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(214, 178, 124, 0.55);
+  background: rgba(212, 180, 131, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vinyl-spinning {
+    animation: none;
+  }
 }

@@ -6,7 +6,6 @@ import { VinylDiscographySection } from './components/VinylDiscographySection';
 import { FeatLyricsSection } from './components/FeatLyricsSection';
 import { TimelineSection } from './components/TimelineSection';
 import { VideoVaultSection } from './components/VideoVaultSection';
-import { SymbolsSection } from './components/SymbolsSection';
 import { AfeeSourceSection } from './components/AfeeSourceSection';
 
 export default function App() {
@@ -23,18 +22,6 @@ export default function App() {
     () => new Map(ASEN_ARCHIVE.afeeSeries.map((e) => [e.id, e])),
     []
   );
-
-  const latestAlbum = useMemo(
-    () => albumsById.get('rel-afterrain') ?? ASEN_ARCHIVE.discography[ASEN_ARCHIVE.discography.length - 1],
-    [albumsById]
-  );
-
-  const spotlightVideos = useMemo(() => {
-    const ids = ['vid-pku', 'vid-ncm-interview', 'vid-shengyin'];
-    return ids
-      .map((id) => ASEN_ARCHIVE.videos.find((v) => v.id === id))
-      .filter((v): v is NonNullable<typeof v> => Boolean(v));
-  }, []);
 
   const handleSelectAlbumAndScroll = useCallback((albumId: string) => {
     setSelectedAlbumId(albumId);
@@ -53,7 +40,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['hero', 'discography', 'feat-lyrics', 'timeline', 'videos', 'symbols', 'afee-source'];
+    const sectionIds = ['hero', 'discography', 'feat-lyrics', 'timeline', 'videos', 'afee-source'];
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -94,15 +81,14 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#0b0c0e] text-[#ededef]">
+    <div className="min-h-screen bg-[#0a0a0b] text-[#f0efe9]">
       <Navbar credit={ASEN_ARCHIVE.credit} activeSection={activeSection} />
 
       <main>
         <HeroSection
-          profile={ASEN_ARCHIVE.profile}
-          credit={ASEN_ARCHIVE.credit}
-          latestAlbum={latestAlbum}
-          spotlightVideos={spotlightVideos}
+          archive={ASEN_ARCHIVE}
+          onSelectAlbum={handleSelectAlbumAndScroll}
+          onJumpToYear={handleJumpToYear}
         />
 
         <VinylDiscographySection
@@ -125,8 +111,6 @@ export default function App() {
         />
 
         <VideoVaultSection videos={ASEN_ARCHIVE.videos} />
-
-        <SymbolsSection symbols={ASEN_ARCHIVE.symbols} />
 
         <AfeeSourceSection
           credit={ASEN_ARCHIVE.credit}

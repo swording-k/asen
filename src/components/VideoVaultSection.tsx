@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowUpRight, Clock } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { VideoArchiveItem } from '../types/archive';
 
 interface VideoVaultSectionProps {
@@ -8,16 +8,27 @@ interface VideoVaultSectionProps {
 
 type VideoTab = 'all' | 'speech_interview' | 'documentary' | 'official_mv' | 'rare_live';
 
-const TABS: { key: VideoTab; label: string }[] = [
-  { key: 'all', label: '全部影像 (20)' },
-  { key: 'speech_interview', label: '高校演讲与深度专访' },
-  { key: 'documentary', label: '专辑纪录片与巡演全场' },
-  { key: 'official_mv', label: '官方 MV' },
-  { key: 'rare_live', label: '早期冷门与名场面' },
-];
-
 export const VideoVaultSection: React.FC<VideoVaultSectionProps> = ({ videos }) => {
   const [tab, setTab] = useState<VideoTab>('all');
+
+  const counts = useMemo(
+    () => ({
+      all: videos.length,
+      speech_interview: videos.filter((v) => v.category === 'speech_interview').length,
+      documentary: videos.filter((v) => v.category === 'documentary').length,
+      official_mv: videos.filter((v) => v.category === 'official_mv').length,
+      rare_live: videos.filter((v) => v.category === 'rare_live').length,
+    }),
+    [videos]
+  );
+
+  const tabs: { key: VideoTab; label: string }[] = [
+    { key: 'all', label: `全部 (${counts.all})` },
+    { key: 'speech_interview', label: `演讲 · 电台 · 专访 (${counts.speech_interview})` },
+    { key: 'documentary', label: `纪录片 · 巡演全场 (${counts.documentary})` },
+    { key: 'official_mv', label: `官方 MV (${counts.official_mv})` },
+    { key: 'rare_live', label: `抽象名场面 · 冷门宝藏 (${counts.rare_live})` },
+  ];
 
   const filtered = useMemo(() => {
     if (tab === 'all') return videos;
@@ -25,31 +36,33 @@ export const VideoVaultSection: React.FC<VideoVaultSectionProps> = ({ videos }) 
   }, [videos, tab]);
 
   return (
-    <section id="videos" className="border-b border-white/10 py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="mb-8 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+    <section id="videos" className="border-b border-white/[0.08] py-20 sm:py-28">
+      <div className="mx-auto max-w-5xl px-5 sm:px-8">
+        <div className="mb-10 flex flex-col justify-between gap-6">
           <div>
-            <p className="font-mono-tech text-xs tracking-widest text-[#d6b27c] uppercase">
-              04 · SPEECHES, INTERVIEWS, DOCUMENTARIES &amp; MVS
+            <p className="font-mono-index text-[11px] tracking-[0.18em] text-[#d4b483] uppercase">
+              04 / COMPLETE VIDEO &amp; RADIO INDEX
             </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              演讲、专访、专辑纪录片与 MV 影像库
+            <h2 className="mt-2 flex items-baseline gap-3">
+              <span className="font-serif-display text-4xl font-normal italic text-[#f0efe9] sm:text-5xl">
+                Archive
+              </span>
+              <span className="text-lg font-light tracking-[0.08em] text-[#9b9a94]">
+                演讲、电台、纪录片、MV 与名场面
+              </span>
             </h2>
-            <p className="mt-1.5 text-xs text-[#a1a6b0] sm:text-sm">
-              完整归档北大演讲、观照 21 分钟专访、网易云官方专访、升音 Sound 与《NESA》/ DIGI GHETTO 纪录片、官方 MV 与早期珍稀现场。
-            </p>
           </div>
 
-          <div className="flex flex-wrap gap-1.5">
-            {TABS.map((item) => (
+          <div className="flex flex-wrap gap-x-6 gap-y-2 border-b border-white/[0.08] pb-3">
+            {tabs.map((item) => (
               <button
                 key={item.key}
                 type="button"
                 onClick={() => setTab(item.key)}
-                className={`px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`text-xs transition-colors ${
                   tab === item.key
-                    ? 'bg-[#ededef] text-[#0b0c0e]'
-                    : 'border border-white/12 bg-[#121417] text-[#a1a6b0] hover:text-white'
+                    ? 'font-medium text-[#d4b483]'
+                    : 'text-[#5f5e59] hover:text-[#f0efe9]'
                 }`}
               >
                 {item.label}
@@ -58,41 +71,37 @@ export const VideoVaultSection: React.FC<VideoVaultSectionProps> = ({ videos }) 
           </div>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {/* High-Density Editorial Catalog Rows (sunge.online / Pitchfork index feel) */}
+        <div className="divide-y divide-white/[0.08]">
           {filtered.map((vid) => (
             <a
               key={vid.id}
               href={vid.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="archive-card group flex flex-col justify-between p-5"
+              className="editorial-row group grid gap-3 py-5 sm:grid-cols-[110px_1fr_auto] sm:items-baseline"
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
-                  <span className="text-[#d6b27c]">{vid.badge}</span>
-                  <span className="inline-flex items-center gap-1 text-[#6e7480]">
-                    {vid.duration && (
-                      <>
-                        <Clock className="h-3 w-3" />
-                        <span>{vid.duration}</span>
-                        <span>·</span>
-                      </>
-                    )}
-                    <span>{vid.year}</span>
-                  </span>
-                </div>
-
-                <h3 className="mt-2.5 text-sm font-bold leading-snug text-white transition-colors group-hover:text-[#d6b27c] sm:text-[15px]">
-                  {vid.title}
-                </h3>
-
-                <p className="mt-2 text-xs leading-relaxed text-[#a1a6b0]">{vid.note}</p>
+              <div className="flex items-center gap-2 font-mono-index text-[11px] text-[#5f5e59] sm:flex-col sm:items-start sm:gap-0.5">
+                <span className="text-[#d4b483]">{vid.badge}</span>
+                <span>
+                  {vid.year}
+                  {vid.duration ? ` · ${vid.duration}` : ''}
+                </span>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-[11px]">
-                <span className="truncate text-[#6e7480]">{vid.author}</span>
-                <span className="inline-flex shrink-0 items-center gap-1 font-medium text-[#ededef] group-hover:text-[#d6b27c]">
-                  <span>观看原片</span>
+              <div className="min-w-0">
+                <h3 className="text-sm font-medium text-[#f0efe9] transition-colors group-hover:text-[#d4b483] sm:text-[15px]">
+                  {vid.title}
+                </h3>
+                <p className="mt-1 text-xs font-light leading-relaxed text-[#9b9a94]">
+                  {vid.note}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 text-xs sm:justify-end">
+                <span className="font-mono-index text-[11px] text-[#5f5e59]">{vid.author}</span>
+                <span className="inline-flex items-center gap-1 text-[#9b9a94] group-hover:text-[#f0efe9]">
+                  <span>观看</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </div>
