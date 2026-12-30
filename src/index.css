@@ -39,6 +39,11 @@
   letter-spacing: -0.02em;
 }
 
+/* Dignified Chinese magazine masthead serif (non-compressed, proper aspect ratio) */
+.font-cn-editorial {
+  font-family: "Noto Serif SC", "Source Han Serif SC", "PingFang SC", serif;
+}
+
 .font-mono-index {
   font-family: var(--font-mono);
 }
